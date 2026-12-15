@@ -93,6 +93,25 @@ Use [the environment example](.env.example) with [the v1.4 deployment script](sc
 
 Identify deployed contracts through the setup's imports and the [version map](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance/versions-and-upgrades.md).
 
+## Contract specifications
+
+These specifications describe individual contracts and their design requirements. After adding or renaming a specification, run `node script/gen-nav.js` to refresh this list.
+
+<!-- specs:start -->
+
+- [AddressGaugeVoter.sol Specification](src/specs/AddressGaugeVoter.spec.md)
+- [Clock_v1_2_0.sol Specification](src/specs/Clock_v1_2_0.spec.md)
+- [DynamicExitQueue.sol Specification](src/specs/DynamicExitQueue.spec.md)
+- [EscrowIVotesAdapter.sol Specification](src/specs/EscrowIVotesAdapter.spec.md)
+- [GaugeVoterSetup Specification (All Versions)](src/specs/GaugeVoterSetup.spec.md)
+- [GaugesDaoFactory Specification (All Versions)](src/specs/GaugesDaoFactory.spec.md)
+- [LinearIncreasingCurve.sol Specification](src/specs/LinearIncreasingCurve.spec.md)
+- [Lock_v1_2_0.sol Specification](src/specs/Lock_v1_2_0.spec.md)
+- [UpgradeFactory_v1_0_0\_\_v1_2_0.sol Specification](src/specs/UpgradeFactory_v1_0_0__v1_2_0.spec.md)
+- [VotingEscrowIncreasing_v1_2_0.sol Specification](src/specs/VotingEscrowIncreasing_v1_2_0.spec.md)
+
+<!-- specs:end -->
+
 ## Security and reviews
 
 Audit reports and scope documents are stored in [`audits/`](audits/). The [review evidence](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance/versions-and-upgrades.md#review-evidence) page explains their scope and revision limits.
