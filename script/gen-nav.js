@@ -1,45 +1,30 @@
 #!/usr/bin/env node
 
-const path = require("path");
-const glob = require("glob");
-const startCase = require("lodash.startcase");
+const fs = require("node:fs");
+const path = require("node:path");
 
-const baseDir = process.argv[2];
-
-const files = glob
-  .sync(baseDir + "/**/*.adoc")
-  .map((f) => path.relative(baseDir, f));
-
-console.log(".API");
-
-function getPageTitle(directory) {
-  switch (directory) {
-    case "metatx":
-      return "Meta Transactions";
-    case "common":
-      return "Common (Tokens)";
-    default:
-      return startCase(directory);
-  }
+const root = path.resolve(__dirname, "..");
+const readme = path.join(root, "README.md");
+const start = "<!-- specs:start -->";
+const end = "<!-- specs:end -->";
+const contents = fs.readFileSync(readme, "utf8");
+const first = contents.indexOf(start);
+const last = contents.indexOf(end);
+if (first < 0 || last < first || contents.lastIndexOf(start) !== first || contents.lastIndexOf(end) !== last) {
+  throw new Error("Expected one pair of specification markers in README.md");
 }
 
-const links = files.map((file) => {
-  const doc = file.replace(baseDir, "");
-  const title = path.parse(file).name;
+const specs = fs.readdirSync(path.join(root, "src/specs"))
+  .filter((file) => file.endsWith(".spec.md"))
+  .sort()
+  .map((file) => {
+    const text = fs.readFileSync(path.join(root, "src/specs", file), "utf8");
+    const title = text.match(/^# (.+)$/m)?.[1];
+    if (!title) throw new Error("Missing specification title in " + file);
+    return "- [" + title + "](src/specs/" + encodeURIComponent(file) + ")";
+  });
+if (!specs.length) throw new Error("No Markdown specifications found");
 
-  return {
-    xref: `* xref:${doc}[${getPageTitle(title)}]`,
-    title,
-  };
-});
-
-// Case-insensitive sort based on titles (so 'token/ERC20' gets sorted as 'erc20')
-const sortedLinks = links.sort(function (a, b) {
-  return a.title
-    .toLowerCase()
-    .localeCompare(b.title.toLowerCase(), undefined, { numeric: true });
-});
-
-for (const link of sortedLinks) {
-  console.log(link.xref);
-}
+const updated = contents.slice(0, first + start.length) + "\n\n" +
+  specs.join("\n") + "\n\n" + contents.slice(last);
+if (contents !== updated) fs.writeFileSync(readme, updated);
