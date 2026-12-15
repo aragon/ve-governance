@@ -4,7 +4,7 @@ Solidity contracts for token locking, delegated voting power, gauge voting, and 
 
 ## Documentation
 
-User and developer guides live in [protocol-doc](https://github.com/aragon/protocol-doc). This README covers the technical stack, build, tests, and documentation generation.
+User and developer guides live in [protocol-doc](https://github.com/aragon/protocol-doc). For the documentation that accompanies this revision, see the [VE guide snapshot](https://github.com/aragon/protocol-doc/blob/531db47fe4127c36da2993d569781fce85d1b02d/plugins/ve-governance.md).
 
 | Goal | Read |
 | --- | --- |
@@ -22,7 +22,7 @@ The [setup reference](https://github.com/aragon/protocol-doc/blob/main/plugins/v
 
 ## Local development
 
-Install [Foundry](https://getfoundry.sh/), Git, and GNU Make. Python 3 runs the curve inspection script. Upgrade safety validation also requires Node.js and npm, which provides `npx`. See [documentation generation](#documentation-generation) for its JavaScript dependencies.
+Install [Foundry](https://getfoundry.sh/), Git, and GNU Make. Python 3 runs the curve inspection script. Upgrade safety validation also requires Node.js and npm, which provides `npx`.
 
 Check that `forge` is available in the shell where you run the commands. If you just installed Foundry, load your shell configuration or open a new terminal first.
 
@@ -76,6 +76,10 @@ npx --version
 
 The first validation run may download the validator through npm and needs network access if it is not cached. The upgrades dependency specifies the package version range. A missing `npx` command prevents safety validation even if the Solidity build and other tests pass.
 
+## Deployment configuration
+
+Use [the environment example](.env.example) with [the v1.4 deployment script](script/deploy/DeployGauges_v1_4_0.s.sol). Older quadratic-curve deployments through `DeployGauges.s.sol`, `DeployGaugesSeason.s.sol`, or `DeployGauges_v1_1_0.s.sol` also require `WARMUP_PERIOD` in seconds.
+
 ## Repository layout
 
 | Path | Contents |
@@ -85,19 +89,10 @@ The first validation run may download the validator through npm and needs networ
 | [`test/`](test/) | Tests grouped by configuration, including unit, integration, upgrade, invariant, and fork tests |
 | [`script/deploy/`](script/deploy/) | Version-specific deployment scripts |
 | [`src/factory/upgrades/`](src/factory/upgrades/) | Upgrade factories for particular migration paths |
-| [`docs/`](docs/) | Antora landing page and generated contract reference |
 | [`audits/`](audits/) | Audit reports, scope documents, and follow-up reviews |
 
-Identify deployed contracts through the setup's imports and the [version map](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance/versions-and-upgrades.md). The package and Antora version fields apply to publishing.
+Identify deployed contracts through the setup's imports and the [version map](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance/versions-and-upgrades.md).
 
 ## Security and reviews
 
 Audit reports and scope documents are stored in [`audits/`](audits/). The [review evidence](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance/versions-and-upgrades.md#review-evidence) page explains their scope and revision limits.
-
-## Documentation generation
-
-The Antora landing page is [`docs/modules/ROOT/pages/index.adoc`](docs/modules/ROOT/pages/index.adoc), and the API preamble is [`src/README.adoc`](src/README.adoc).
-
-`package.json` declares Yarn 4.9.1. The existing `docs` script also needs Node.js and Bun: its preparation shell script resolves templates through Node, and its generator runs through Bun. Install the declared JavaScript dependencies before invoking that pipeline. Solidity build and test commands use Foundry directly.
-
-The API generator writes to `docs/modules/api/`. Maintain its prose in the source documentation and contract comments. Antora's version field identifies the documentation publication, not every contract configuration.
