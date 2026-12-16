@@ -10,7 +10,7 @@ User and developer guides live in [protocol-doc](https://github.com/aragon/proto
 | --- | --- |
 | Evaluate VE and understand its components | [VE Governance overview](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance.md) |
 | Deposit, delegate, vote, and read results | [VE integration walkthrough](https://github.com/aragon/protocol-doc/blob/main/guides/use-ve-governance.md) |
-| Configure and simulate a deployment | [Deployment guide](https://github.com/aragon/protocol-doc/blob/main/deployment/ve-governance.md) |
+| Configure and simulate a deployment | [Deployment guide](./DEPLOYMENT.md) |
 | Identify a configuration or plan an upgrade | [Versions and upgrades](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance/versions-and-upgrades.md) |
 | Review individual contract requirements | [Contract specifications](src/specs/) |
 
@@ -63,7 +63,7 @@ The curve command prints the coefficients and sampled voting-power values.
 
 The [Makefile](Makefile) has targets for other versions. Invariant suites can take much longer than unit tests; their run counts and depth are set in [foundry.toml](foundry.toml).
 
-Fork tests need a chain RPC and matching configuration. See [fork validation](https://github.com/aragon/protocol-doc/blob/main/deployment/ve-governance.md#fork-validation).
+Fork tests need a chain RPC and matching configuration. See [fork validation](./DEPLOYMENT.md#fork-validation).
 
 ### Upgrade safety validation prerequisites
 
@@ -78,7 +78,9 @@ The first validation run may download the validator through npm and needs networ
 
 ## Deployment configuration
 
-Use [the environment example](.env.example) with [the v1.4 deployment script](script/deploy/DeployGauges_v1_4_0.s.sol). Older quadratic-curve deployments through `DeployGauges.s.sol`, `DeployGaugesSeason.s.sol`, or `DeployGauges_v1_1_0.s.sol` also require `WARMUP_PERIOD` in seconds.
+Follow the [deployment guide](./DEPLOYMENT.md) to configure, simulate and verify a v1.4 deployment.
+
+Older quadratic-curve deployments through `DeployGauges.s.sol`, `DeployGaugesSeason.s.sol`, or `DeployGauges_v1_1_0.s.sol` also require `WARMUP_PERIOD` in seconds.
 
 ## Repository layout
 
