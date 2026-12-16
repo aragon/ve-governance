@@ -1,6 +1,20 @@
 # Aragon VE Governance
 
-Solidity contracts for token locking, delegated voting power, gauge voting, and queued withdrawals, built on Aragon OSx. Gauge weights are inputs to a protocol's allocation process; reward calculation and payouts require a separate integration.
+Aragon VE Governance lets DAOs use locked tokens to vote on proposals and allocate incentives. Holders can delegate their voting power or vote directly. For gauge votes, the DAO decides how to translate the results into payments.
+
+## Client examples
+
+These examples span several versions of Aragon’s voting escrow contracts.
+
+| Project | Use case |
+| --- | --- |
+| [Bedrock](https://docs.bedrockdao.com/governance/bedrock-dao) | veBR holders vote every two weeks to direct emissions across gauges. |
+| [Citrea](https://app.aragon.org/dao/citrea-mainnet/0xA941b1C1D9aDC88C9241aA3ACA59E8B8f0386419/dashboard) | xCTR stakers can veto proposed DAO actions before execution. |
+| [Cryptex](https://app.aragon.org/dao/ethereum-mainnet/0xf204245b0B05E9A0780761E326552A569c1D6ceb/members) | Keepers vote on proposals using the veCTX voting power they represent. |
+| [Katana](https://docs.katana.network/katana/katana-staking/) | Katana used vKAT for gauge voting. It has since moved rewards to avKAT. |
+| [Mode](https://blog.aragon.org/introducing-mode-governance/) | Mode launched gauge voting for holders who staked MODE or MODE/WETH liquidity tokens. |
+| [Puffer](https://blog.aragon.org/announcing-the-launch-of-puffer-governance/) | At launch, PUFFER stakers earned more voting power the longer they kept their tokens locked. |
+| [YieldNest](https://docs.yieldnest.finance/governance-and-tokenomics/ynd-and-veynd-tokenomics/veynd-parameters) | veYND holders vote on governance proposals and direct incentives to strategies. |
 
 ## Documentation
 
@@ -9,7 +23,7 @@ User and developer guides live in [protocol-doc](https://github.com/aragon/proto
 | Goal | Read |
 | --- | --- |
 | Evaluate VE and understand its components | [VE Governance overview](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance.md) |
-| Deposit, delegate, vote, and read results | [VE integration walkthrough](https://github.com/aragon/protocol-doc/blob/main/guides/use-ve-governance.md) |
+| Register gauges, test a vote and calculate allocations | [Configure and Run a Gauge Vote](https://github.com/aragon/protocol-doc/blob/main/guides/use-ve-governance.md) |
 | Configure and simulate a deployment | [Deployment guide](./DEPLOYMENT.md) |
 | Identify a configuration or plan an upgrade | [Versions and upgrades](https://github.com/aragon/protocol-doc/blob/main/plugins/ve-governance/versions-and-upgrades.md) |
 | Review individual contract requirements | [Contract specifications](src/specs/) |
